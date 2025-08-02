@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: messaging
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydatabase
+    username: myuser
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+  rabbitmq:
+    addresses: localhost
+    username: myuser
+    password: secret
+  modulith:
+    events:
+      republish-outstanding-events-on-restart: true
+      externalization:
+        enabled: true
+    jdbc:
+      schema-initialization:
+        enabled: true
+  threads:
+    virtual:
+      enabled: true
+server:
+  port: 9000
+  tomcat:
+    threads:
+      max: 10
